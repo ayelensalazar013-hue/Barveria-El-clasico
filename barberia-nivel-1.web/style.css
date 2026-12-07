@@ -1,0 +1,644 @@
+/* Reseteo básico y desplazamiento suave */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #121212;
+    color: #F5F5F5;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* Barra superior */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background-color: #121212;
+    border-bottom: 1px solid #262626;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #D4AF37;
+}
+
+/* Portada (Hero) con tu foto bien encuadrada */
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(to right, rgba(18, 18, 18, 0.78) 30%, rgba(18, 18, 18, 0.32) 100%),
+                url('img/portada.barveria.jpg') center 20%/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.hero-contenido {
+    max-width: 520px;
+}
+
+.etiqueta {
+    color: #D4AF37;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.7rem;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.hero p {
+    color: #D4D4D4;
+    font-size: 1.05rem;
+}
+
+/* Cartel dinámico Abierto / Cerrado */
+.estado-badge {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    background-color: rgba(18, 18, 18, 0.88);
+    border: 1px solid #333;
+}
+
+.estado-badge.abierto {
+    color: #4ADE80;
+    border-color: #166534;
+}
+
+.estado-badge.cerrado-badge {
+    color: #F87171;
+    border-color: #991B1B;
+}
+
+/* Secciones limpias */
+.seccion {
+    padding: 64px 20px;
+    background-color: #121212;
+}
+
+.seccion-textura {
+    background-color: #1A1A1A;
+    border-top: 1px solid #2A2A2A;
+    border-bottom: 1px solid #2A2A2A;
+}
+
+.contenedor {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.seccion h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+}
+
+/* Formulario interactivo de reserva (4 campos en 2x2 en PC) */
+.caja-reserva {
+    background-color: #121212;
+    border: 1px solid #2E2E2E;
+    border-radius: 10px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .caja-reserva {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: end;
+    }
+    .btn-ancho {
+        grid-column: span 2;
+    }
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    color: #B5B5B5;
+    font-weight: 600;
+}
+
+.campo select,
+.campo input {
+    background-color: #1E1E1E;
+    color: #F5F5F5;
+    border: 1px solid #383838;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    cursor: pointer;
+}
+
+.campo input[type="text"]:not([readonly]) {
+    cursor: text;
+}
+
+.campo select:focus,
+.campo input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #121212;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-ancho {
+    width: 100%;
+}
+
+.texto-error {
+    color: #F87171;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* Galería Visual con zoom en mouse y toque táctil */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@media (min-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.foto-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 250px;
+    border: 1px solid #2E2E2E;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.foto-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.foto-card:hover img,
+.foto-card:active img,
+.foto-card.zoom-activo img {
+    transform: scale(1.12);
+}
+
+.foto-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18, 18, 18, 0.85) 10%, transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+}
+
+.foto-overlay span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    color: #F5F5F5;
+}
+
+/* Lista de Servicios y Precios */
+.lista-precios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.item-precio {
+    background-color: #121212;
+    border: 1px solid #2E2E2E;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.item-precio.destacado {
+    border-color: #D4AF37;
+    background-color: #1F1B12;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #121212;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.info-servicio h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+}
+
+.info-servicio p {
+    color: #B0B0B0;
+    font-size: 0.9rem;
+}
+
+.precio {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #D4AF37;
+    white-space: nowrap;
+}
+
+/* Horarios y Ubicación */
+.grid-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .grid-info {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+    }
+}
+
+.caja-info {
+    background-color: #1A1A1A;
+    border: 1px solid #2E2E2E;
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.caja-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    color: #D4AF37;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.lista-horarios {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.lista-horarios li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #2A2A2A;
+    font-size: 0.95rem;
+}
+
+.lista-horarios li.cerrado strong {
+    color: #EF4444;
+}
+
+.direccion-texto {
+    color: #E5E5E5;
+    font-size: 0.95rem;
+}
+
+.mapa-contenedor {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2E2E2E;
+}
+
+.mapa-contenedor iframe {
+    display: block;
+    height: 100%;
+    min-height: 280px;
+}
+
+/* Pie de página */
+.footer {
+    text-align: center;
+    padding: 24px 20px;
+    border-top: 1px solid #262626;
+    color: #808080;
+    font-size: 0.85rem;
+    background-color: #111111;
+}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 54px;
+    height: 54px;
+    background-color: #25D366;
+    color: #121212;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    z-index: 30;
+    transition: transform 0.2s ease;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.08);
+}
+
+/* Modales (Calendario y Reloj Circular) */
+.modal-fondo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    padding: 16px;
+}
+
+.modal-fondo.oculto {
+    display: none;
+}
+
+.modal-caja {
+    background-color: #1C1C1C;
+    border: 1px solid #D4AF37;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.modal-header h3 {
+    font-family: 'Oswald', sans-serif;
+    color: #D4AF37;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    color: #A3A3A3;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Estilos del Calendario Visual */
+.cal-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #121212;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #2E2E2E;
+}
+
+.cal-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    color: #F5F5F5;
+    text-transform: uppercase;
+}
+
+.btn-cal-nav {
+    background-color: #262626;
+    color: #D4AF37;
+    border: 1px solid #3A3A3A;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-cal-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.cal-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    color: #A3A3A3;
+    font-weight: 600;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-dia {
+    background-color: #121212;
+    color: #F5F5F5;
+    border: 1px solid #2A2A2A;
+    border-radius: 6px;
+    height: 34px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cal-dia:hover:not(:disabled) {
+    border-color: #D4AF37;
+}
+
+.cal-dia.seleccionado {
+    background-color: #D4AF37;
+    color: #121212;
+    border-color: #D4AF37;
+}
+
+.cal-dia:disabled {
+    background-color: transparent;
+    border-color: transparent;
+    color: #444444;
+    cursor: not-allowed;
+}
+
+.cal-vacio {
+    height: 34px;
+}
+
+/* Estilos del Reloj Circular */
+.reloj-info {
+    font-size: 0.8rem;
+    color: #A3A3A3;
+    margin-bottom: 12px;
+}
+
+.visor-hora {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    color: #F5F5F5;
+    background-color: #121212;
+    border-radius: 8px;
+    padding: 6px;
+    margin-bottom: 16px;
+    border: 1px solid #2E2E2E;
+}
+
+.reloj-circular {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-color: #121212;
+    border: 2px solid #333333;
+    margin: 0 auto 16px auto;
+}
+
+.reloj-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: #D4AF37;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.reloj-aguja {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 2px;
+    height: 76px;
+    background-color: #D4AF37;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+
+.hora-num {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #F5F5F5;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 4;
+}
+
+.hora-num.activa {
+    background-color: #D4AF37;
+    color: #121212;
+}
+
+.hora-num.deshabilitada {
+    color: #4A4A4A;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.minutos-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn-min {
+    background-color: #262626;
+    color: #F5F5F5;
+    border: 1px solid #3A3A3A;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-min.activo {
+    background-color: #D4AF37;
+    color: #121212;
+    border-color: #D4AF37;
+}
